@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-labelledby="title desc">
+  <title id="title">AI Overview</title>
+  <desc id="desc">A content overview dashboard with softly growing bars and a sparkle.</desc>
+  <defs>
+    <linearGradient id="accent"><stop stop-color="#4E6EFF"/><stop offset="1" stop-color="#FF58D5"/></linearGradient>
+    <linearGradient id="line82" href="#accent" gradientUnits="userSpaceOnUse" x1="39" x2="121"/>
+  </defs>
+  <style>
+    .bar{transform-origin:center bottom;animation:grow 4.5s ease-in-out infinite}.bar.two{animation-delay:.25s}.bar.three{animation-delay:.5s}
+    .sparkle{transform-origin:117px 43px;animation:glow 3s ease-in-out infinite}
+    @keyframes grow{0%,100%{transform:scaleY(.55)}45%,70%{transform:scaleY(1)}}
+    @keyframes glow{0%,100%{transform:scale(.7);opacity:.5}50%{transform:scale(1.1);opacity:1}}
+    @media(prefers-reduced-motion:reduce){.bar,.sparkle{animation:none}}
+  </style>
+  <rect width="160" height="160" rx="32" fill="url(#accent)" fill-opacity=".10"/>
+  <rect x="23" y="29" width="114" height="105" rx="18" fill="#fff" stroke="url(#accent)" stroke-opacity=".55" stroke-width="2"/>
+  <rect x="39" y="45" width="49" height="7" rx="3.5" fill="url(#accent)"/>
+  <path d="M39 119h82" stroke="url(#line82)" stroke-width="2" stroke-linecap="round"/>
+  <rect class="bar" x="45" y="85" width="15" height="34" rx="5" fill="url(#accent)"/>
+  <rect class="bar two" x="71" y="70" width="15" height="49" rx="5" fill="url(#accent)"/>
+  <rect class="bar three" x="97" y="60" width="15" height="59" rx="5" fill="url(#accent)"/>
+  <path class="sparkle" d="m117 30 3 10 10 3-10 3-3 10-3-10-10-3 10-3z" fill="url(#accent)"/>
+</svg>

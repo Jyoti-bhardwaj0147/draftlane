@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-labelledby="title desc">
+  <title id="title">Library</title>
+  <desc id="desc">Saved post cards slide gently into a library.</desc>
+  <defs>
+    <linearGradient id="accent"><stop stop-color="#4E6EFF"/><stop offset="1" stop-color="#FF58D5"/></linearGradient>
+  </defs>
+  <style>
+    .card{animation:arrive 5s ease-in-out infinite}.card.two{animation-delay:.3s}.card.three{animation-delay:.6s}
+    @keyframes arrive{0%,12%{transform:translateX(10px);opacity:.3}35%,82%{transform:translateX(0);opacity:1}100%{transform:translateX(10px);opacity:.3}}
+    @media(prefers-reduced-motion:reduce){.card{animation:none}}
+  </style>
+  <rect width="160" height="160" rx="32" fill="url(#accent)" fill-opacity=".10"/>
+  <rect x="24" y="29" width="112" height="108" rx="18" fill="#fff" stroke="url(#accent)" stroke-opacity=".55" stroke-width="2"/>
+  <path d="M41 29v-7a5 5 0 0 1 5-5h68a5 5 0 0 1 5 5v7" fill="none" stroke="url(#accent)" stroke-width="5" stroke-linecap="round"/>
+  <g class="card"><rect x="40" y="43" width="80" height="23" rx="7" fill="url(#accent)" fill-opacity=".17"/><rect x="49" y="52" width="36" height="5" rx="2.5" fill="url(#accent)"/></g>
+  <g class="card two"><rect x="40" y="73" width="80" height="23" rx="7" fill="url(#accent)" fill-opacity=".17"/><rect x="49" y="82" width="49" height="5" rx="2.5" fill="url(#accent)"/></g>
+  <g class="card three"><rect x="40" y="103" width="80" height="23" rx="7" fill="url(#accent)" fill-opacity=".17"/><rect x="49" y="112" width="30" height="5" rx="2.5" fill="url(#accent)"/></g>
+</svg>

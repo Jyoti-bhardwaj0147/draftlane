@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="280" height="272" viewBox="0 0 280 272" role="img" aria-labelledby="title">
+  <title id="title">Draft sheet with a landscape sketch and pencil</title>
+  <defs>
+    <clipPath id="paper">
+      <rect x="24" y="11" width="186" height="250" rx="14"/>
+    </clipPath>
+    <linearGradient id="ink" gradientUnits="userSpaceOnUse" x1="58" y1="94" x2="252" y2="146">
+      <stop stop-color="#4E6EFF"/>
+      <stop offset="1" stop-color="#FF58D5"/>
+    </linearGradient>
+    <linearGradient id="highlight" href="#ink" gradientUnits="objectBoundingBox" x1="0%" y1="50%" x2="100%" y2="50%"/>
+  </defs>
+  <g fill="url(#ink)">
+    <g clip-path="url(#paper)">
+      <path d="M24 11h186v250H24z" opacity=".15"/>
+      <path d="M117 11h93v250h-93z" opacity=".09"/>
+    </g>
+    <g fill="url(#highlight)">
+      <path d="M67 38h100v15H67z"/>
+      <path d="M78 64h77v16H78z"/>
+      <circle cx="94" cy="132" r="32"/>
+      <path d="m110 225 35-56 32 56z"/>
+      <path d="m56 225 47-81 47 81z"/>
+    </g>
+    <path d="m143 128 110-110a10 10 0 0 1 14 14L157 143h-15z"/>
+  </g>
+  <g fill="#fff" opacity=".2">
+    <path d="M103 144v81h47z"/>
+    <path d="M145 169v47l5 9h27z"/>
+  </g>
+  <path d="m143 128 110-110a10 10 0 0 1 14 0L142 143z" fill="#fff" opacity=".27"/>
+  <path d="m238 33 4-4 15 14-4 4z" fill="#fff" opacity=".7"/>
+</svg>

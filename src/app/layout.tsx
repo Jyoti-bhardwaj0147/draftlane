@@ -1,0 +1,45 @@
+import type { Metadata } from 'next';
+import { ThemeProvider } from 'next-themes';
+import { DM_Sans, Playfair_Display } from 'next/font/google';
+import './globals.css';
+import { ToasterProvider } from './providers/toaster';
+
+const dmSans = DM_Sans({
+  subsets: ['latin'],
+});
+
+const playfairDisplay = Playfair_Display({
+  subsets: ['latin'],
+  variable: '--font-playfair-display',
+});
+
+export const metadata: Metadata = {
+  title: {
+    default: 'Draftlane - Your next great post starts here',
+    template: '%s | Draftlane',
+  },
+  description:
+    'Write social captions, organize local drafts, and plan post dates with Draftlane. A portfolio demo with an editor, Library, Calendar, and Overview.',
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="en" suppressHydrationWarning>
+      <body
+        className={`bg-gray-50 dark:bg-dark-secondary min-h-screen flex flex-col ${dmSans.className} ${playfairDisplay.variable}`}
+      >
+        <ThemeProvider attribute="data-theme" disableTransitionOnChange>
+          {/* ToasterProvider must render before the children components */}
+          {/* https://github.com/emilkowalski/sonner/issues/168#issuecomment-1773734618 */}
+          <ToasterProvider />
+
+          <div className="isolate flex flex-col flex-1">{children}</div>
+        </ThemeProvider>
+      </body>
+    </html>
+  );
+}

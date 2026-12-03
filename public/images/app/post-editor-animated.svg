@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-labelledby="title desc">
+  <title id="title">Post Editor</title>
+  <desc id="desc">A draft page with animated writing lines and a pencil.</desc>
+  <defs>
+    <linearGradient id="accent"><stop stop-color="#4E6EFF"/><stop offset="1" stop-color="#FF58D5"/></linearGradient>
+    <linearGradient id="line70" href="#accent" gradientUnits="userSpaceOnUse" x1="44" x2="114"/>
+    <linearGradient id="line60" href="#accent" gradientUnits="userSpaceOnUse" x1="44" x2="104"/>
+    <linearGradient id="line43" href="#accent" gradientUnits="userSpaceOnUse" x1="44" x2="87"/>
+  </defs>
+  <style>
+    .line{stroke-dasharray:78;stroke-dashoffset:78;animation:write 5s ease-in-out infinite}
+    .line.two{animation-delay:.45s}.line.three{animation-delay:.9s}
+    .pencil{transform-origin:111px 113px;animation:pencil 5s ease-in-out infinite}
+    @keyframes write{0%,12%{stroke-dashoffset:78}45%,78%{stroke-dashoffset:0}95%,100%{stroke-dashoffset:78}}
+    @keyframes pencil{0%,100%{transform:translate(0,0)}40%{transform:translate(0,-4px)}60%{transform:translate(3px,1px)}}
+    @media(prefers-reduced-motion:reduce){.line,.pencil{animation:none}.line{stroke-dashoffset:0}}
+  </style>
+  <rect width="160" height="160" rx="32" fill="url(#accent)" fill-opacity=".10"/>
+  <rect x="28" y="20" width="104" height="120" rx="18" fill="#fff" stroke="url(#accent)" stroke-opacity=".55" stroke-width="2"/>
+  <rect x="44" y="37" width="53" height="9" rx="4.5" fill="url(#accent)"/>
+  <path class="line" d="M44 66h70" fill="none" stroke="url(#line70)" stroke-width="6" stroke-linecap="round"/>
+  <path class="line two" d="M44 83h60" fill="none" stroke="url(#line60)" stroke-width="6" stroke-linecap="round"/>
+  <path class="line three" d="M44 100h43" fill="none" stroke="url(#line43)" stroke-width="6" stroke-linecap="round"/>
+  <g class="pencil" transform="rotate(-40 111 113)"><rect x="105" y="91" width="12" height="36" rx="3" fill="url(#accent)"/><path d="M105 123h12l-6 10z" fill="#4E6EFF"/><path d="M105 95h12" stroke="#fff" stroke-width="3"/></g>
+</svg>
