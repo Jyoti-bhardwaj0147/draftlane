@@ -20,7 +20,7 @@
 
 # production
 /build
-/LICENSES.txt
+/LICENSE
 
 # misc
 .DS_Store
