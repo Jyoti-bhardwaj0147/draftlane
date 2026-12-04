@@ -1,4 +1,4 @@
-import HeroBackdrop from './hero-backdrop';
+
 import GhostFibers from '@/components/GhostFibers';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -8,7 +8,7 @@ import { HeroScrollDemo } from './hero-image';
 export default function HeroSection() {
   return (
     <section className="pt-16 relative isolate overflow-hidden bg-[#faf9fc] dark:bg-[#171F2E]">
-      {/* <HeroBackdrop /> */}
+     
       <div style={{ width: '100%', height: '600px', position: 'absolute',inset: 0, zIndex: -1, overflow: 'hidden', pointerEvents: 'none' }}>
   <GhostFibers
   dpr={2}
