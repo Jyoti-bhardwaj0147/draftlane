@@ -20,6 +20,7 @@
 
 # production
 /build
+# Ignore the repository LICENSE file
 /LICENSE
 
 # misc
@@ -27,7 +28,7 @@
 *.pem
 
 # debug
-npm-debug.log*
+npm-debug.log*git 
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*

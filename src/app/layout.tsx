@@ -1,8 +1,11 @@
 import type { Metadata } from 'next';
 import { ThemeProvider } from 'next-themes';
-import { DM_Sans, Playfair_Display } from 'next/font/google';
+import { DM_Sans, Playfair_Display, Geist } from 'next/font/google';
 import './globals.css';
 import { ToasterProvider } from './providers/toaster';
+import { cn } from "@/lib/utils";
+
+const geist = Geist({subsets:['latin'],variable:'--font-sans'});
 
 const dmSans = DM_Sans({
   subsets: ['latin'],
@@ -28,7 +31,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning className={cn("font-sans", geist.variable)}>
       <body
         className={`bg-gray-50 dark:bg-dark-secondary min-h-screen flex flex-col ${dmSans.className} ${playfairDisplay.variable}`}
       >

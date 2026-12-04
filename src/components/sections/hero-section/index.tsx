@@ -1,4 +1,5 @@
 import HeroBackdrop from './hero-backdrop';
+import GhostFibers from '@/components/GhostFibers';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Subheading } from './subheading';
@@ -7,7 +8,47 @@ import { HeroScrollDemo } from './hero-image';
 export default function HeroSection() {
   return (
     <section className="pt-16 relative isolate overflow-hidden bg-[#faf9fc] dark:bg-[#171F2E]">
-      <HeroBackdrop />
+      {/* <HeroBackdrop /> */}
+      <div style={{ width: '100%', height: '600px', position: 'absolute',inset: 0, zIndex: -1, overflow: 'hidden', pointerEvents: 'none' }}>
+  <GhostFibers
+  dpr={2}
+    glowColor="#7c3aed"
+    layers={3}
+    twist={1.2}
+    threads={72}
+    fiberStyle="dots"
+    depthOfField={0.85}
+    hoverEffect="focus"
+    intro
+    mouseInteraction
+    lineColor="#4c1d95"
+    secondaryColor="#a78bfa"
+    gradient="depth"
+    waves={1}
+    volume={0.7}
+    spread={1}
+    scale={1}
+    rotation={18}
+    perspective={0.65}
+    density={1}
+    thickness={1}
+    tips={0}
+    foldGlow={1}
+    speed={0.5}
+    flow={0.4}
+    rollSpeed={0.15}
+    focusDepth={0}
+    particles={0.5}
+    sparkle={0.5}
+    glow={0.8}
+    brightness={1}
+    vignette={0.3}
+    grain={0.06}
+    mouseStrength={1}
+    pulseOnClick
+    lightMode
+/>
+</div>
       <div className="max-w-[120rem] mx-auto relative">
         <div className="wrapper">
           <div className="max-w-[800px] mx-auto">
@@ -99,7 +140,7 @@ export default function HeroSection() {
           </div>
         </div>
 
-        <div className="max-[1100px]:hidden">
+        <div className="max-[1100px]:hidden z-10 absolute w-full h-full top-0 left-0">
           <span className="absolute top-14 left-16 floating-1 flex w-32 flex-col items-center gap-2 text-center text-sm font-medium text-primary-600 dark:text-primary-300">
             <Image src="/images/app/post-editor-animated.svg" alt="" width={80} height={80} className="size-20 rounded-[18px] shadow-[0px_20px_25px_-5px_rgba(0,0,0,0.1),0px_10px_10px_-5px_rgba(0,0,0,0.04)]" />
             <span>Post Editor</span>
