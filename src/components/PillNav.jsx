@@ -18,7 +18,7 @@ const THEMES = {
     '--pn-dot': '#f4f4f5',
     '--pn-ring': 'rgba(244, 244, 245, 0.55)',
     '--pn-row-hover': 'rgba(255, 255, 255, 0.06)',
-    '--pn-tile': 'linear-gradient(180deg, #3a3644 0%, #27242f 100%)',
+    '--pn-tile': 'linear-gradient(180deg, #18202f 0%, #1d2533cf 100%)',
     '--pn-tile-rim':
       'inset 0 0 0 1px rgba(255, 255, 255, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 4px 10px -4px rgba(0, 0, 0, 0.7)'
   },
