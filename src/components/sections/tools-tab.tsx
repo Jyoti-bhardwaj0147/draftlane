@@ -126,8 +126,8 @@ export default function AIToolsTabs() {
               <p className="max-w-xl mx-auto mb-6 text-sm text-gray-500 dark:text-gray-400">
                 {currentTab.description}
               </p>
-              <Link href="/editor" className="inline-flex px-6 py-3 text-sm font-medium text-white transition-colors rounded-full gradient-btn transition ">
-                Start a draft
+              <Link href="/signin" className="inline-flex px-6 py-3 text-sm font-medium text-white transition-colors rounded-full gradient-btn transition ">
+                Sign in to start a draft
               </Link>
             </div>
           </div>
