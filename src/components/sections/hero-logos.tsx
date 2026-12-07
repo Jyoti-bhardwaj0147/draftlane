@@ -10,11 +10,11 @@ const platforms = [
 
 export default function HeroLogos() {
   return (
-    <div className="w-full px-2 md:px-6 xl:px-20">
-      <div className="max-w-5xl relative z-30 mx-auto pt-14 pb-16">
-        <p className="text-center text-white-500 dark:text-white-400 text-lg font-medium">Text previews for the platforms you write for</p>
+    <div className="w-full px-5 md:px-6 xl:px-20">
+      <div className="max-w-5xl relative z-30 mx-auto py-10 sm:py-14">
+        <p className="text-center text-base font-semibold tracking-tight text-gray-950 sm:text-lg dark:text-white">Text previews for the platforms you write for</p>
         <div
-          className="hero-logos__slider mt-10"
+          className="hero-logos__slider mt-5 rounded-2xl border border-white/60 bg-white/95 py-2 shadow-lg shadow-violet-950/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-950 sm:py-3"
           role="region"
           aria-label="Social platforms. Focus or hover to pause scrolling."
           tabIndex={0}
@@ -33,7 +33,7 @@ export default function HeroLogos() {
                       alt={duplicate ? '' : name}
                       width={48}
                       height={48}
-                      className="size-9 sm:size-12 object-contain"
+                      className="size-10 object-contain sm:size-12"
                       draggable={false}
                     />
                   </li>

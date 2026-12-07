@@ -768,3 +768,66 @@
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.556 0 0);
 }
+.draft-loader-stack {
+  --icon-size: 2.25rem;
+  position: relative;
+  background-position: 100% 100%, center;
+}
+
+.site-preloader .draft-loader-stack {
+  --icon-size: clamp(4rem, 10vw, 5rem);
+}
+
+/* Both masks cover the whole stack and sample the same moving stripe. */
+.draft-loader-icon,
+.draft-loader-label {
+  background-image:
+    linear-gradient(135deg, transparent 46%, #cbd5e1 49%, #fff 50%, #cbd5e1 51%, transparent 54%),
+    linear-gradient(100deg, #4E6EFF, #FF58D5);
+  background-size: 240% 240%, 100% 100%;
+  background-position: inherit;
+  background-repeat: no-repeat;
+}
+
+.draft-loader-icon {
+  position: absolute;
+  inset: 0;
+  mask: url('/images/draft.svg') center top / var(--icon-size) var(--icon-size) no-repeat;
+}
+
+.draft-loader-label {
+  display: block;
+  padding-top: calc(var(--icon-size) + 0.25rem);
+  background-clip: text;
+  color: transparent;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .draft-loader-stack {
+    animation: draft-loader-shimmer 1.5s ease-in-out infinite;
+  }
+
+  .site-preloader .draft-loader-stack {
+    animation-iteration-count: 1;
+    animation-fill-mode: both;
+  }
+}
+
+@keyframes draft-loader-shimmer {
+  to { background-position: 0% 0%, center; }
+}
+
+.site-preloader {
+  transition: opacity 240ms ease, visibility 240ms;
+}
+
+.site-preloader[data-ready="true"][data-introduced="true"] {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-preloader { transition: none; }
+  .site-preloader[data-ready="true"] { display: none; }
+}

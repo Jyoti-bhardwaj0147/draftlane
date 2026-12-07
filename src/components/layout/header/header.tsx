@@ -34,7 +34,7 @@ export default function Header() {
         <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-3 items-center lg:grid-cols-[1fr_auto_1fr]">
           <div className="flex items-center">
             <Link href="/" className="flex min-w-0 items-center gap-1">
-            <Image src="/icon.svg" alt="" width={35} height={24} className="shrink-0" />
+            <Image src="/images/draft.svg" alt="" width={35} height={35} className="shrink-0" />
 
               <span className="text-xl font-display sm:text-2xl font-bold tracking-tight text-gray-800 dark:text-white/90">Draftlane</span>              
             </Link>

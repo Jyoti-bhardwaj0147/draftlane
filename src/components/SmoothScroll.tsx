@@ -5,6 +5,17 @@ import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
+let activeLenis: Lenis | null = null;
+
+export function scrollToTop() {
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (activeLenis) {
+    activeLenis.scrollTo(0, { immediate: reducedMotion });
+  } else {
+    window.scrollTo({ top: 0, behavior: reducedMotion ? 'instant' : 'smooth' });
+  }
+}
+
 interface SmoothScrollProps {
   children: ReactNode;
 }
@@ -27,6 +38,7 @@ export default function SmoothScroll({ children }: SmoothScrollProps) {
     });
 
     lenisRef.current = lenis;
+    activeLenis = lenis;
 
     // 3. Synchronize Lenis scroll updates with GSAP ScrollTrigger
     lenis.on('scroll', ScrollTrigger.update);
@@ -42,6 +54,7 @@ export default function SmoothScroll({ children }: SmoothScrollProps) {
 
     // Cleanup on unmount
     return () => {
+      if (activeLenis === lenis) activeLenis = null;
       lenis.destroy();
       lenisRef.current = null;
       gsap.ticker.remove(updateScroll);

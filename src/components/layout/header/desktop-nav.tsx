@@ -1,3 +1,5 @@
+import PillNav from '@/components/PillNav';
+import { useTheme } from 'next-themes';
 import { ChevronDown2Icon } from '@/icons/icons';
 import { cn } from '@/lib/utils';
 import Link from 'next/link';
@@ -5,7 +7,31 @@ import { usePathname } from 'next/navigation';
 import { navItems } from './nav-items';
 import { useEffect, useState } from 'react';
 
+const links = navItems.filter((item) => item.type === 'link');
+
 export default function DesktopNav() {
+  const { resolvedTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  const pathname = usePathname();
+
+  if (links.length !== navItems.length) return <DesktopDropdownNav />;
+
+  return (
+    <div className="hidden lg:block">
+      <PillNav
+        items={links}
+        activeHref={pathname}
+        linkComponent={Link}
+        theme={mounted && resolvedTheme === 'dark' ? 'dark' : 'light'}
+        barColor="color-mix(in srgb, var(--secondary) 85%, transparent)"
+        collapse="never"
+      />
+    </div>
+  );
+}
+
+function DesktopDropdownNav() {
   const pathname = usePathname();
   const [activeDropdownKey, setActiveDropdownKey] = useState('');
 

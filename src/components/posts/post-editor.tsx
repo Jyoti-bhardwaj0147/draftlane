@@ -1,5 +1,7 @@
 'use client';
 
+import DraftLoader from '@/components/draft-loader';
+
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { isCalendarDate, plannedDate } from '@/lib/calendar';
@@ -205,7 +207,7 @@ export default function PostEditor({ postId }: { postId?: string }) {
             <h2 id="drafts-title" className="text-lg font-semibold text-gray-800 dark:text-white/90">Your posts</h2>
             <span className="text-xs text-gray-500 dark:text-gray-400">{isLoading ? 'Loading…' : `${posts.length} posts in this browser`}</span>
           </div>
-          {isLoading ? <p role="status" className="text-sm text-gray-500 dark:text-gray-400">Loading your saved drafts…</p> : posts.length === 0 ? <p className="text-sm text-gray-500 dark:text-gray-400">No drafts yet. Write your first post above and save it here.</p> : (
+          {isLoading ? <DraftLoader label="Loading your saved drafts…" /> : posts.length === 0 ? <p className="text-sm text-gray-500 dark:text-gray-400">No drafts yet. Write your first post above and save it here.</p> : (
             <div className="grid min-w-0 gap-3 sm:grid-cols-2 2xl:grid-cols-3">
               {posts.map((post) => (
                 <button key={post.id} type="button" aria-pressed={activePost?.id === post.id} onClick={() => openPost(post)} className={`min-w-0 rounded-2xl border p-4 text-left transition-colors duration-200 ${activePost?.id === post.id ? 'border-primary-500 bg-primary-50 dark:bg-primary-500/10' : 'border-gray-200 hover:border-primary-300 hover:bg-gray-50 dark:border-gray-700 dark:hover:bg-white/5'}`}>

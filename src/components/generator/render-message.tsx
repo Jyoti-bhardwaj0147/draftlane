@@ -1,5 +1,7 @@
 'use client';
 
+import DraftLoader from '@/components/draft-loader';
+
 import type { UseChatHelpers } from '@ai-sdk/react';
 import { useEffect } from 'react';
 import { toast } from 'sonner';
@@ -17,10 +19,9 @@ type PropsType = {
       result: unknown;
     }) => void;
   };
-  isThinking: boolean;
 };
 
-export function RenderMessage({ useChat, isThinking }: PropsType) {
+export function RenderMessage({ useChat }: PropsType) {
   const { messages, setMessages, reload, error } = useChat;
   const { contentRef, scrollRef } = useStickToBottom();
 
@@ -98,11 +99,7 @@ export function RenderMessage({ useChat, isThinking }: PropsType) {
           );
         })}
 
-        {isThinking && (
-          <div className="text-gray-500 font-medium">
-            💭 Model is thinking...
-          </div>
-        )}
+        {useChat.status === 'submitted' && <DraftLoader label="Generating draft…" />}
       </div>
     </div>
   );

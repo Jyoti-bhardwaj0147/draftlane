@@ -12,7 +12,7 @@
     @keyframes glow{0%,100%{transform:scale(.7);opacity:.5}50%{transform:scale(1.1);opacity:1}}
     @media(prefers-reduced-motion:reduce){.bar,.sparkle{animation:none}}
   </style>
-  <rect width="160" height="160" rx="32" fill="url(#accent)" fill-opacity=".10"/>
+  <rect width="160" height="160" rx="32" fill="url(#accent)" fill-opacity=".35"/>
   <rect x="23" y="29" width="114" height="105" rx="18" fill="#fff" stroke="url(#accent)" stroke-opacity=".55" stroke-width="2"/>
   <rect x="39" y="45" width="49" height="7" rx="3.5" fill="url(#accent)"/>
   <path d="M39 119h82" stroke="url(#line82)" stroke-width="2" stroke-linecap="round"/>
