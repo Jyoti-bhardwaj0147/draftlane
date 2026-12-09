@@ -1,3 +1,4 @@
+import { PillNavLink } from '@/components/PillNav';
 import { getCurrentYear } from '@/lib/utils';
 
 export default function SidebarWidget() {
@@ -20,7 +21,7 @@ export default function SidebarWidget() {
           </span>
         </div>
         <div className="mt-5">
-          <button className="rounded-full gradient-btn text-white flex gap-2 items-center justify-center text-xs font-semibold w-full px-6 py-3">
+          <PillNavLink href="" size="lg" className="mt-2 w-full! justify-center *:gap-2!">
             Upgrade Plan
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -37,7 +38,7 @@ export default function SidebarWidget() {
                 strokeLinejoin="round"
               />
             </svg>
-          </button>
+          </PillNavLink>
         </div>
       </div>
       <div className="mt-3 px-3 text-center tracking-wide text-xs text-gray-400">

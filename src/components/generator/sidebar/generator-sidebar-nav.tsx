@@ -3,12 +3,20 @@
 import { cn } from '@/lib/utils';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { useId } from 'react';
 
 type NavIconName = 'overview' | 'calendar' | 'library' | 'editor' | 'writing';
 
 function NavIcon({ name }: { name: NavIconName }) {
+  const gradientId = useId();
   return (
-    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" className="size-8 shrink-0">
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke={`url(#${gradientId})`} strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" className="size-5 shrink-0">
+      <defs>
+        <linearGradient id={gradientId} x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="var(--color-blue)" />
+          <stop offset="100%" stopColor="var(--color-pink)" />
+        </linearGradient>
+      </defs>
       {name === 'overview' && <>
         <rect x="3.5" y="3.5" width="17" height="17" rx="3" />
         <path d="M3.5 9h17M9 9v11.5" />

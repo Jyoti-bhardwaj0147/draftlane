@@ -75,9 +75,9 @@ const SIZES = {
 
 const ROOT = 'pill-nav';
 
-  export function PillNavLink({ href, children, size = 'md' }) {
+export function PillNavLink({ href, children, size = 'md', className = '' }) {
   return (
-    <Link href={href} className="pill-nav__item pill-nav__standalone shadow-[0px_20px_25px_-5px_rgba(0,0,0,0.1),0px_10px_10px_-5px_rgba(0,0,0,0.04)]" style={{ ...(SIZES[size] ?? SIZES.md), ...THEMES.light }}>
+    <Link href={href} className={`pill-nav__item pill-nav__standalone shadow-[0px_20px_25px_-5px_rgba(0,0,0,0.1),0px_10px_10px_-5px_rgba(0,0,0,0.04)] ${className}`} style={{ ...(SIZES[size] ?? SIZES.md), ...THEMES.light }}>
       <span className="pill-nav__face">{children}</span>
       <span className="pill-nav__face-alt" aria-hidden="true">{children}</span>
     </Link>

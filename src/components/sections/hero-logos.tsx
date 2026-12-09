@@ -1,48 +1,57 @@
-import Image from 'next/image';
+"use client";
 
-const platforms = [
-  { name: 'LinkedIn', file: 'linkedin' },
-  { name: 'Facebook', file: 'facebook' },
-  { name: 'Instagram', file: 'instagram' },
-  { name: 'X', file: 'x' },
-  { name: 'Threads', file: 'threads' },
-];
+import Image from "next/image";
+import { useId, useRef, type CSSProperties } from "react";
+import { POST_PLATFORMS, type PostPlatform } from "@/lib/posts";
+import { useEcosystemAnimation } from "./use-ecosystem-animation";
+
+type Point = readonly [number, number];
+const anchors: Record<PostPlatform, { wide: Point; narrow: Point }> = {
+  linkedin: { wide: [17, 37], narrow: [23, 20] },
+  instagram: { wide: [83, 37], narrow: [77, 20] },
+  x: { wide: [50, 86], narrow: [50, 86] },
+};
+
+export function connection(x: number, y: number, endX: number, endY: number) {
+  const mid = (x + endX) / 2;
+  return `M ${x} ${y} C ${mid} ${y}, ${mid} ${endY}, ${endX} ${endY}`;
+}
 
 export default function HeroLogos() {
+  const root = useRef<HTMLElement>(null);
+  const id = useId().replace(/:/g, "");
+  const platforms = Object.entries(POST_PLATFORMS) as [PostPlatform, string][];
+  useEcosystemAnimation(root, connection);
   return (
-    <div className="w-full px-5 md:px-6 xl:px-20">
-      <div className="max-w-5xl relative z-30 mx-auto py-10 sm:py-14">
-        <p className="text-center text-base font-semibold tracking-tight text-gray-950 sm:text-lg dark:text-white">Text previews for the platforms you write for</p>
-        <div
-          className="hero-logos__slider mt-5 rounded-2xl border border-white/60 bg-white/95 py-2 shadow-lg shadow-violet-950/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-950 sm:py-3"
-          role="region"
-          aria-label="Social platforms. Focus or hover to pause scrolling."
-          tabIndex={0}
-        >
-          <div className="hero-logos__track">
-            {[false, true].map((duplicate) => (
-              <ul
-                key={String(duplicate)}
-                className="hero-logos__group"
-                aria-hidden={duplicate || undefined}
-              >
-                {platforms.map(({ name, file }) => (
-                  <li key={file} className="hero-logos__logo">
-                    <Image
-                      src={`/images/social/${file}.svg`}
-                      alt={duplicate ? '' : name}
-                      width={48}
-                      height={48}
-                      className="size-10 object-contain sm:size-12"
-                      draggable={false}
-                    />
-                  </li>
-                ))}
-              </ul>
-            ))}
-          </div>
-        </div>
+    <section ref={root} aria-labelledby={id + "-title"} className="draft-eco relative mx-auto max-w-5xl px-5 text-center">
+      <p className="eco-eyebrow text-xs font-semibold tracking-[.18em]"></p>
+      <h2 id={id + "-title"} className="mx-auto mt-4 max-w-3xl font-semibold tracking-tight">One workspace. <span>Endless creative possibilities</span>.</h2>
+      <p className="eco-description mx-auto mt-4 max-w-xl text-pretty">Create, refine, and preview your content across your favourite social platforms — all from one thoughtfully designed workspace.</p>
+      <div className="eco-scene">
+        <svg className="eco-lines" aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none">
+          <defs><linearGradient id={id} x2="100%" y2="100%" gradientUnits="userSpaceOnUse"><stop stopColor="var(--color-blue)" /><stop offset="1" stopColor="var(--color-pink)" /></linearGradient>
+          <linearGradient id={id + "-dot"}><stop stopColor="var(--color-blue)" /><stop offset="1" stopColor="var(--color-pink)" /></linearGradient></defs>
+          {platforms.map(([key]) => (
+            <g key={key} data-wire={key}>
+              {(["wide", "narrow"] as const).map(layout => (
+                <path key={layout} className={`eco-path eco-${layout}`} d={connection(50, 50, ...anchors[key][layout])}
+                  stroke={`url(#${id})`} fill="none" vectorEffect="non-scaling-stroke" strokeLinecap="round" pathLength="1" />
+              ))}
+              <circle r="2.5" opacity="0" fill={`url(#${id}-dot)`} />
+            </g>
+          ))}
+        </svg>
+        <div className="eco-hub"><div className="eco-halo" /><div className="eco-glass eco-mark"><Image src="/images/draft.svg" alt="Draftlane" width={72} height={72} /></div></div>
+        <ul aria-label="Supported content previews">
+          {platforms.map(([key, name]) => {
+            const { wide, narrow } = anchors[key];
+            return <li key={key} data-node={key} className="eco-node" style={{ "--x": wide[0] + "%", "--y": wide[1] + "%", "--mx": narrow[0] + "%", "--my": narrow[1] + "%" } as CSSProperties}>
+              <div className="eco-float"><div className="eco-glass eco-tile"><Image src={`/images/social/${key}.svg`} alt="" width={36} height={36} /></div><span>{name}</span></div>
+            </li>;
+          })}
+        </ul>
       </div>
-    </div>
+      <p className="eco-caption text-sm font-medium tracking-wide">Write. Refine. Preview.</p>
+    </section>
   );
 }

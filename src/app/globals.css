@@ -540,67 +540,67 @@
 }
 
 /* HeroLogos slider: component-specific classes and animation. */
-.hero-logos__slider {
-  overflow: hidden;
+.draft-eco {
+  padding-block: clamp(3rem, 7vw, 6rem);
+  color: var(--foreground);
+  --eco-border: color-mix(in srgb, var(--color-primary-400) 44%, transparent);
+  --eco-surface: color-mix(in srgb, var(--card) 88%, var(--color-primary-100));
 }
-
-.hero-logos__track {
-  display: flex;
-  width: 200%;
-  min-width: 1200px;
-  animation: hero-logos-scroll 30s linear infinite;
+.dark .draft-eco { --eco-surface: color-mix(in srgb, var(--card) 89%, var(--color-primary-600)); }
+.eco-eyebrow { color: var(--color-primary-700); }
+.dark .eco-eyebrow { color: var(--color-primary-300); }
+.draft-eco h2 { font-size: clamp(2rem, 4.8vw, 3.8rem); line-height: 1.04; text-wrap: balance; }
+.draft-eco h2 span {
+  color: transparent;
+  background: linear-gradient(110deg, color-mix(in srgb, var(--color-blue) 92%, var(--foreground)), color-mix(in srgb, var(--color-pink) 82%, var(--foreground))) text;
 }
-
-.hero-logos__group {
-  display: flex;
-  align-items: center;
-  flex: 0 0 50%;
-  margin: 0;
-  padding: 0;
-  list-style: none;
+.eco-caption, .eco-description { color: color-mix(in srgb, var(--foreground) 73%, var(--background)); }
+.eco-scene {
+  position: relative;
+  height: clamp(18rem, 28vw, 23rem);
+  margin: 1rem auto;
+  background: radial-gradient(ellipse closest-side, color-mix(in srgb, var(--color-primary-400) 16%, transparent), transparent);
 }
-
-.hero-logos__logo {
-  display: flex;
-  flex: 1 0 0;
-  justify-content: center;
-  padding-block: 8px;
+.eco-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.eco-path { stroke-width: 1.5; opacity: .52; transition: opacity .3s; }
+@media (prefers-reduced-motion: reduce) { .eco-lines circle { display: none; } }
+.eco-narrow { display: none; }
+.eco-node, .eco-hub { position: absolute; translate: -50% -50%; }
+.eco-node { left: var(--x); top: var(--y); }
+.eco-hub { left: 50%; top: 50%; width: clamp(5rem, 10vw, 7.5rem); }
+.eco-halo, .eco-halo::before { position: absolute; inset: -15%; border: 1px solid var(--eco-border); border-radius: 50%; pointer-events: none; }
+.eco-halo { background: radial-gradient(circle, color-mix(in srgb, var(--color-pink) 18%, transparent), transparent 74%); }
+.eco-halo::before { content: ""; opacity: .45; }
+.eco-glass {
+  position: relative; display: grid; place-items: center; aspect-ratio: 1;
+  border: 1px solid transparent;
+  background: linear-gradient(145deg, color-mix(in srgb, var(--eco-surface) 91%, white), var(--eco-surface)) padding-box,
+    linear-gradient(135deg, var(--color-blue), var(--eco-border) 50%, var(--color-pink)) border-box;
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--color-primary-700) 9%, transparent), inset 0 1px 0 #ffffff38;
 }
-
-.hero-logos__slider:hover .hero-logos__track,
-.hero-logos__slider:focus-within .hero-logos__track {
-  animation-play-state: paused;
+.eco-mark { border-radius: 27%; }
+.eco-mark img { width: 64%; }
+.eco-tile { width: clamp(3.2rem, 6vw, 4.5rem); border-radius: 28%; }
+.eco-tile img { width: 48%; }
+.eco-node span { position: absolute; top: 100%; left: 50%; translate: -50% 0; padding-top: .35rem; font-size: .875rem; font-weight: 600; }
+@media (hover: hover) and (pointer: fine) {
+  .eco-node:hover .eco-tile { box-shadow: 0 4px 22px var(--eco-border); }
+  .eco-scene:has(.eco-node:hover) .eco-hub { filter: drop-shadow(0 0 8px var(--eco-border)); }
+  .eco-scene:has([data-node="linkedin"]:hover) [data-wire="linkedin"] path,
+  .eco-scene:has([data-node="instagram"]:hover) [data-wire="instagram"] path,
+  .eco-scene:has([data-node="x"]:hover) [data-wire="x"] path { opacity: 1; }
 }
-
-@keyframes hero-logos-scroll {
-  to {
-    transform: translateX(-50%);
-  }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .eco-tile, .eco-tile img, .eco-hub { transition: transform .3s, box-shadow .3s, filter .3s; }
+  .eco-node:hover .eco-tile { transform: translateY(-2px); }
+  .eco-node:hover img { transform: scale(1.05); }
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-logos__track {
-    width: 100%;
-    min-width: 0;
-    animation: none;
-  }
-
-  .hero-logos__group {
-    flex-basis: 100%;
-    flex-wrap: wrap;
-    gap: 24px;
-    justify-content: center;
-  }
-
-  .hero-logos__group[aria-hidden='true'] {
-    display: none;
-  }
-
-  .hero-logos__logo {
-    flex: 0 0 48px;
-  }
+@media (max-width: 767px) {
+  .eco-scene { height: clamp(21rem, 75vw, 25rem); max-width: 28rem; }
+  .eco-node { left: var(--mx); top: var(--my); }
+  .eco-wide { display: none; }
+  .eco-narrow { display: inline; }
 }
-
 /* Scoped testimonial utilities, loops, and gradient card borders. */
 .draftlane-testimonials__column {
   @apply h-80 sm:h-96 lg:h-[480px] min-w-0 overflow-hidden;
