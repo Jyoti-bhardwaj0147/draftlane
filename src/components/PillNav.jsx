@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import './PillNav.css';
+import Link from 'next/link';
 
 const THEMES = {
   dark: {
@@ -73,6 +74,28 @@ const SIZES = {
 };
 
 const ROOT = 'pill-nav';
+
+  export function PillNavLink({ href, children, size = 'md' }) {
+  return (
+    <Link href={href} className="pill-nav__item pill-nav__standalone shadow-[0px_20px_25px_-5px_rgba(0,0,0,0.1),0px_10px_10px_-5px_rgba(0,0,0,0.04)]" style={{ ...(SIZES[size] ?? SIZES.md), ...THEMES.light }}>
+      <span className="pill-nav__face">{children}</span>
+      <span className="pill-nav__face-alt" aria-hidden="true">{children}</span>
+    </Link>
+  );
+}
+export function SecondaryBtn({ href, children, size = 'md' }) {
+  return (
+    <Link
+      href={href}
+      style={SIZES[size] ?? SIZES.md}
+      className="pill-nav__secondary relative inline-flex h-[var(--pn-inner)] items-center justify-center overflow-hidden rounded-full border border-gray-200 bg-white px-[var(--pn-x)] text-[length:var(--pn-font)] text-gray-700 dark:border-white/10 dark:bg-white/10 dark:text-white/90"
+    >
+      <span className="pill-nav__face">{children}</span>
+      <span className="pill-nav__face-alt" aria-hidden="true">{children}</span>
+    </Link>
+  );
+}
+
 const SURFACE = 'pill-nav__surface';
 const RIM = 'pill-nav__rim';
 const ROOT_RIM = 'pill-nav__rim pill-nav__rim--root';

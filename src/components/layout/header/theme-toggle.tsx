@@ -1,18 +1,16 @@
 "use client";
 
 import { useTheme } from 'next-themes';
+import { motion, useReducedMotion } from 'motion/react';
 
 const ThemeToggle = () => {
   const { setTheme, resolvedTheme } = useTheme();
+  const reduceMotion = useReducedMotion();
 
   const isDark = resolvedTheme === 'dark';
 
-  return (
-    <button
-      aria-label="Toggle color theme"
-      onClick={() => setTheme(isDark ? 'light' : 'dark')}
-      className="inline-flex items-center justify-center size-11 rounded-full bg-[#F2F4F7] dark:bg-white/5 text-[#667085] dark:text-white/60 hover:text-gray-800 dark:hover:text-white/90 hover:bg-gray-100 dark:hover:bg-white/10 shadow-[0px_20px_25px_-5px_rgba(0,0,0,0.1),0px_10px_10px_-5px_rgba(0,0,0,0.04)]"
-    >
+  const themeIcon = (
+    <>
       <svg
         className="size-5 dark:inline hidden"
         xmlns="http://www.w3.org/2000/svg"
@@ -44,7 +42,28 @@ const ThemeToggle = () => {
           strokeLinejoin="round"
         />
       </svg>
-    </button>
+    </>
+  );
+
+  return (
+    <motion.button
+      aria-label="Toggle color theme"
+      onClick={() => setTheme(isDark ? 'light' : 'dark')}
+      initial="rest"
+      animate="rest"
+      whileHover={reduceMotion ? 'rest' : 'lift'}
+      whileFocus={reduceMotion ? 'rest' : 'lift'}
+      className="inline-flex items-center justify-center size-10 rounded-full bg-[#F2F4F7] dark:bg-white/5 text-[#667085] dark:text-white/60 hover:text-gray-800 dark:hover:text-white/90 hover:bg-gray-100 dark:hover:bg-white/10 shadow-[0px_20px_25px_-5px_rgba(0,0,0,0.1),0px_10px_10px_-5px_rgba(0,0,0,0.04)]"
+    >
+      <motion.span
+        aria-hidden="true"
+        className="inline-flex size-5"
+        variants={{ rest: { y: 0 }, lift: { y: -4 } }}
+        transition={{ duration: 0.2, ease: 'easeOut' }}
+      >
+        {themeIcon}
+      </motion.span>
+    </motion.button>
   );
 };
 

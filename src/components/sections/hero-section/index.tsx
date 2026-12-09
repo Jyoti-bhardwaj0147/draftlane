@@ -1,9 +1,9 @@
 
 import GhostFibers from '@/components/GhostFibers';
 import Image from 'next/image';
-import Link from 'next/link';
 import { Subheading } from './subheading';
 import { HeroScrollDemo } from './hero-image';
+import { PillNavLink, SecondaryBtn } from '@/components/PillNav';
 
 export default function HeroSection() {
   return (
@@ -64,14 +64,10 @@ export default function HeroSection() {
               </p>
 
               <div className="mt-9 flex sm:flex-row flex-col gap-3 relative z-30 items-center justify-center">
-                <Link
-                  href="/signin"
-                  className="bg-primary-500 transition h-12 inline-flex items-center gradient-btn justify-center hover:bg-primary-600 px-6 py-3 rounded-full text-white text-sm"
-                >
-                  Start writing
-                </Link>
+                
+                <PillNavLink href="/signin" size="lg">Start writing</PillNavLink>
 
-                <Link href="#features" className="inline-flex h-12 items-center justify-center rounded-full border border-gray-200 bg-white px-6 py-3 text-sm text-gray-700 dark:border-white/10 dark:bg-white/10 dark:text-white/90">Explore features</Link>
+                <SecondaryBtn href="#features" size="lg">Explore features</SecondaryBtn>
               </div>
             </div>
           </div>

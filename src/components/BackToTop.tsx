@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import { motion, useReducedMotion } from "motion/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { scrollToTop } from "./SmoothScroll";
@@ -13,6 +14,7 @@ if (typeof window !== "undefined") {
 
 export default function BackToTop() {
   const buttonRef = useRef<HTMLButtonElement>(null);
+  const reduceMotion = useReducedMotion();
 
   useGSAP(() => {
     const btn = buttonRef.current;
@@ -49,14 +51,21 @@ export default function BackToTop() {
   }, []);
 
   return (
-    <button
+    <motion.button
       ref={buttonRef}
+      initial="rest"
+      animate="rest"
+      whileHover={reduceMotion ? "rest" : "wiggle"}
+      whileFocus={reduceMotion ? "rest" : "wiggle"}
       type="button"
       onClick={scrollToTop}
       aria-label="Back to top"
       className="fixed bottom-6 right-6 z-50 flex h-12 w-12 items-center justify-center rounded-full bg-violet-600 text-white shadow-lg transition-colors hover:bg-violet-500 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-500"
     >
-      <svg
+      <motion.svg
+        aria-hidden="true"
+        variants={{ rest: { rotate: 0 }, wiggle: { rotate: [0, -10, 8, -4, 0] } }}
+        transition={{ duration: 0.4, ease: "easeInOut" }}
         xmlns="http://www.w3.org/2000/svg"
         className="h-5 w-5"
         fill="none"
@@ -65,7 +74,7 @@ export default function BackToTop() {
         strokeWidth={2.5}
       >
         <path strokeLinecap="round" strokeLinejoin="round" d="M5 15l7-7 7 7" />
-      </svg>
-    </button>
+      </motion.svg>
+    </motion.button>
   );
 }

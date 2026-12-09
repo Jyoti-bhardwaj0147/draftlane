@@ -4,6 +4,8 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { useEffect, useState } from 'react';
 import DesktopNav from './desktop-nav';
+import { PillNavLink } from '@/components/PillNav';
+import GitIcon from './gitIcon';
 import MainMobileNav from './main-mobile-nav';
 import ThemeToggle from './theme-toggle';
 import { usePathname } from 'next/navigation';
@@ -42,7 +44,8 @@ export default function Header() {
 
           <DesktopNav />
 
-          <div className="flex items-center gap-4 justify-self-end">
+          <div className="flex items-center gap-2 justify-self-end sm:gap-4">
+            <GitIcon />
             <ThemeToggle />
 
             <button
@@ -61,12 +64,9 @@ export default function Header() {
 
            
 
-            <Link
-              href="/signin"
-              className="lg:inline-flex items-center px-5 py-3 gradient-btn hidden text-sm text-white rounded-full button-bg h-11"
-            >
-              Sign In 
-            </Link>
+            <div className="hidden lg:flex">
+              <PillNavLink href="/signin">Sign In</PillNavLink>
+            </div>
           </div>
         </div>
       </div>
