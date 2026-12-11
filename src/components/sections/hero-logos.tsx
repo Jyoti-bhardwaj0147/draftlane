@@ -2,14 +2,18 @@
 
 import Image from "next/image";
 import { useId, useRef, type CSSProperties } from "react";
-import { POST_PLATFORMS, type PostPlatform } from "@/lib/posts";
+import { POST_PLATFORMS } from "@/lib/posts";
 import { useEcosystemAnimation } from "./use-ecosystem-animation";
 
 type Point = readonly [number, number];
-const anchors: Record<PostPlatform, { wide: Point; narrow: Point }> = {
+const heroPlatforms = { ...POST_PLATFORMS, facebook: "Facebook", threads: "Threads" };
+type HeroPlatform = keyof typeof heroPlatforms;
+const anchors: Record<HeroPlatform, { wide: Point; narrow: Point }> = {
   linkedin: { wide: [17, 37], narrow: [23, 20] },
   instagram: { wide: [83, 37], narrow: [77, 20] },
   x: { wide: [50, 86], narrow: [50, 86] },
+  facebook: { wide: [17, 72], narrow: [18, 65] },
+  threads: { wide: [83, 72], narrow: [82, 65] },
 };
 
 export function connection(x: number, y: number, endX: number, endY: number) {
@@ -20,7 +24,7 @@ export function connection(x: number, y: number, endX: number, endY: number) {
 export default function HeroLogos() {
   const root = useRef<HTMLElement>(null);
   const id = useId().replace(/:/g, "");
-  const platforms = Object.entries(POST_PLATFORMS) as [PostPlatform, string][];
+  const platforms = Object.entries(heroPlatforms) as [HeroPlatform, string][];
   useEcosystemAnimation(root, connection);
   return (
     <section ref={root} aria-labelledby={id + "-title"} className="draft-eco relative mx-auto max-w-5xl px-5 text-center">
@@ -42,7 +46,7 @@ export default function HeroLogos() {
           ))}
         </svg>
         <div className="eco-hub"><div className="eco-halo" /><div className="eco-glass eco-mark"><Image src="/images/draft.svg" alt="Draftlane" width={72} height={72} /></div></div>
-        <ul aria-label="Supported content previews">
+        <ul aria-label="Social platforms">
           {platforms.map(([key, name]) => {
             const { wide, narrow } = anchors[key];
             return <li key={key} data-node={key} className="eco-node" style={{ "--x": wide[0] + "%", "--y": wide[1] + "%", "--mx": narrow[0] + "%", "--my": narrow[1] + "%" } as CSSProperties}>
