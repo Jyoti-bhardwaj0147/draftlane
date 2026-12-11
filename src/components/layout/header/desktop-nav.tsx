@@ -26,6 +26,7 @@ export default function DesktopNav() {
         theme={mounted && resolvedTheme === 'dark' ? 'dark' : 'light'}
         barColor="color-mix(in srgb, var(--secondary) 85%, transparent)"
         collapse="never"
+        intro={false}
       />
     </div>
   );

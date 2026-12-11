@@ -32,7 +32,7 @@ export function PricingCard({ plan, billingPeriod }: Props) {
         trigger="hover"
         radius={24}
         clickPulse
-        intro
+        intro={false}
         theme="light"
       >
         <div
