@@ -38,3 +38,9 @@ Visit [http://localhost:3000](http://localhost:3000) to view the app. Make a cha
 
 - [Next.js documentation](https://nextjs.org/docs)
 - [Learn Next.js](https://nextjs.org/learn)
+
+## Latest project checks
+
+<!-- daily-validation:start -->
+The next successful daily run will publish its results here.
+<!-- daily-validation:end -->

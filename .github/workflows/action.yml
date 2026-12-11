@@ -1,0 +1,89 @@
+name: Project Validation
+
+on:
+  schedule:
+    - cron: '41 7 * * *' # 1:11 PM India Standard Time
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: project-validation
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    if: github.ref_name == github.event.repository.default_branch && !github.event.repository.fork
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+
+      - name: Check commit identity
+        env:
+          AUTHOR_EMAIL: ${{ vars.MAINTENANCE_COMMIT_EMAIL }}
+        run: |
+          : "${AUTHOR_EMAIL:?Set the MAINTENANCE_COMMIT_EMAIL repository variable}"
+          git config user.email "$AUTHOR_EMAIL"
+          git config user.name "$GITHUB_REPOSITORY_OWNER"
+
+      - run: npm ci
+      - name: Apply ESLint fixes to tracked source files
+        run: |
+          git ls-files -z -- 'src/**/*.js' 'src/**/*.jsx' 'src/**/*.ts' 'src/**/*.tsx' |
+            xargs -0 -r ./node_modules/.bin/eslint --fix --
+          git add -u -- src/
+
+      - run: npm run lint
+      - run: npm test
+      - name: Build production app
+        run: npm run build
+      - run: npx --no-install tsc --noEmit
+
+      - name: Record validation and commit
+        env:
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          report="$RUNNER_TEMP/project-validation.md"
+          {
+            echo "Checked commit \`$GITHUB_SHA\` on $(TZ=Asia/Kolkata date '+%Y-%m-%d %H:%M %Z')."
+            echo
+            echo "Lint, tests, production build and TypeScript passed. [Run details]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID)"
+            echo
+            if git diff --cached --quiet; then
+              echo 'ESLint found no issues requiring an automatic fix.'
+            else
+              echo 'ESLint updated the following files:'
+              echo
+              git diff --cached --name-only | sed 's/^/- /'
+            fi
+          } > "$report"
+          cat "$report" >> "$GITHUB_STEP_SUMMARY"
+          python3 - "$report" <<'PY'
+          from pathlib import Path
+          import sys
+
+          readme = Path("README.md")
+          content = readme.read_bytes()
+          start = b"<!-- daily-validation:start -->"
+          end = b"<!-- daily-validation:end -->"
+          if content.count(start) != 1 or content.count(end) != 1 or content.index(start) > content.index(end):
+              sys.exit("README.md must contain one ordered pair of daily-validation markers")
+          before, _, rest = content.partition(start)
+          _, _, after = rest.partition(end)
+          newline = b"\r\n" if rest.startswith(b"\r\n") else b"\n"
+          summary = Path(sys.argv[1]).read_bytes().rstrip(b"\n").replace(b"\n", newline)
+          readme.write_bytes(before + start + newline + summary + newline + end + after)
+          PY
+          git add -- README.md
+          git diff --cached --quiet && exit 0
+          git commit -m "chore: record daily project validation"
+          git push origin "HEAD:refs/heads/$DEFAULT_BRANCH"
