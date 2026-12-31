@@ -27,12 +27,15 @@ jobs:
           node-version: '24'
           cache: npm
 
-      - name: Check commit identity
+      - name: Configure repository owner commit identity
         env:
-          AUTHOR_EMAIL: ${{ vars.MAINTENANCE_COMMIT_EMAIL }}
+          OWNER_TYPE: ${{ github.event.repository.owner.type }}
         run: |
-          : "${AUTHOR_EMAIL:?Set the MAINTENANCE_COMMIT_EMAIL repository variable}"
-          git config user.email "$AUTHOR_EMAIL"
+          if [[ "$OWNER_TYPE" != "User" || ! "$GITHUB_REPOSITORY_OWNER_ID" =~ ^[0-9]+$ ]]; then
+            echo "::error::Expected a personal repository with a numeric owner ID."
+            exit 1
+          fi
+          git config user.email "${GITHUB_REPOSITORY_OWNER_ID}+${GITHUB_REPOSITORY_OWNER}@users.noreply.github.com"
           git config user.name "$GITHUB_REPOSITORY_OWNER"
 
       - run: npm ci
